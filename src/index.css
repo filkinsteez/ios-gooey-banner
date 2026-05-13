@@ -1,0 +1,175 @@
+:root {
+  --page: #ece7df;
+  --ink: #111112;
+  --font: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  color: var(--ink);
+  background: var(--page);
+  color-scheme: light;
+  font-family: var(--font);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-width: 320px;
+  min-height: 100%;
+}
+
+body {
+  min-height: 100svh;
+  margin: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 12%, rgba(255, 255, 255, 0.8), transparent 28%),
+    linear-gradient(135deg, #f8f3eb 0%, #e8dfd2 100%);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  border: 0;
+}
+
+input:focus-visible,
+button:focus-visible {
+  outline: 2px solid rgba(17, 17, 18, 0.7);
+  outline-offset: 4px;
+}
+
+.prototype-stage {
+  position: relative;
+  display: grid;
+  min-height: 100svh;
+  place-items: center;
+  padding: 24px;
+}
+
+.phone-shell {
+  width: min(472px, calc(100vw - 32px));
+  aspect-ratio: 472 / 1024;
+  border-radius: 64px;
+  filter: drop-shadow(0 28px 90px rgba(0, 0, 0, 0.18));
+}
+
+.phone-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.phone-ui {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+  pointer-events: none;
+}
+
+.embedded-glasses-cover {
+  position: absolute;
+  top: 74px;
+  right: 19px;
+  z-index: 2;
+  width: 53px;
+  height: 53px;
+  border-radius: 999px;
+  background: #fff;
+  pointer-events: none;
+}
+
+.notes-motion-hitarea {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  width: 100%;
+  height: 155px;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.notes-motion-hitarea:focus-visible {
+  outline: 0;
+}
+
+.metaball-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.glasses-bubble {
+  position: absolute;
+  top: 74px;
+  right: 19px;
+  z-index: 5;
+  width: 53px;
+  height: 53px;
+  pointer-events: none;
+}
+
+.glasses-bubble img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.settings {
+  position: absolute;
+  right: max(24px, env(safe-area-inset-right));
+  bottom: max(24px, env(safe-area-inset-bottom));
+  display: grid;
+  width: min(220px, calc(100vw - 48px));
+  gap: 14px;
+}
+
+.settings label {
+  display: grid;
+  gap: 8px;
+  color: rgba(17, 17, 18, 0.6);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.settings input {
+  width: 100%;
+  height: 18px;
+  margin: 0;
+  accent-color: #111112;
+  cursor: pointer;
+}
+
+@media (max-width: 760px) {
+  .prototype-stage {
+    align-content: start;
+    padding: 18px 14px 120px;
+  }
+
+  .settings {
+    right: 18px;
+    bottom: 18px;
+    left: 18px;
+    width: auto;
+  }
+}
